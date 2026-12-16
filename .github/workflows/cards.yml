@@ -5,14 +5,17 @@ on:
     - cron: "0 4 * * *"
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v6
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
-          node-version: 24
+          node-version: 26
 
       - name: Generate stats card dark
         uses: readme-tools/github-readme-stats-action@v1
@@ -21,7 +24,7 @@ jobs:
           options: username=${{ github.repository_owner }}&hide_border=true&show_icons=true&count_private=true&include_all_commits=true&bg_color=0d1117ff&theme=dark
           path: profile/stats-dark.svg
           token: ${{ secrets.GITHUB_TOKEN }}
-          
+
       - name: Generate stats card light
         uses: readme-tools/github-readme-stats-action@v1
         with:
@@ -37,7 +40,7 @@ jobs:
           options: username=${{ github.repository_owner }}&count_private=true&hide_border=true&exclude_repo=MatterelloMV&langs_count=10&layout=compact&bg_color=0d1117ff&theme=dark
           path: profile/top-langs-dark.svg
           token: ${{ secrets.GITHUB_TOKEN }}
-          
+
       - name: Generate top languages card light
         uses: readme-tools/github-readme-stats-action@v1
         with:
